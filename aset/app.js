@@ -55,21 +55,8 @@
       ekor:'Lama pemakaian TV kami konfirmasi kepada Anda waktu chat.'},
     signage:{judul:'Ketentuan sewa Digital Signage',
       note:'Total kalkulator belum termasuk uang muka (DP) sebesar 50% dari total harga pesanan. Total itu juga belum termasuk biaya pasang Digital Signage sehari sebelum acara. Rincian ketentuannya ada di bagian Ketentuan Sewa di bawah kalkulator ini.',
-      ekor:'Lama pemakaian Digital Signage kami konfirmasi kepada Anda waktu chat.'},
-    kursi:{judul:'Ketentuan sewa Kursi',
-      note:'Total kalkulator belum termasuk uang muka (DP) sebesar 50% dari total harga pesanan. Biaya antar kursi Anda tanyakan lewat WhatsApp. Biaya antar kursi belum masuk total kalkulator. Rincian ketentuan kursi ada di bagian Ketentuan Sewa di bawah kalkulator ini.',
-      ekor:'Lama sewa kursi kami konfirmasi kepada Anda lewat WhatsApp.'},
-    sofa:{judul:'Ketentuan sewa Sofa',
-      note:'Total kalkulator belum termasuk uang muka (DP) sebesar 50% dari total harga pesanan. Biaya antar tempat duduk Anda tanyakan lewat WhatsApp. Biaya antar tempat duduk belum masuk total kalkulator. Rincian ketentuan tempat duduk ada di bagian Ketentuan Sewa di bawah kalkulator ini.',
-      ekor:'Lama sewa tempat duduk kami konfirmasi kepada Anda lewat WhatsApp.'},
-    meja:{judul:'Ketentuan sewa Meja',
-      note:'Total kalkulator belum termasuk uang muka (DP) sebesar 50% dari total harga pesanan. Biaya antar meja Anda tanyakan lewat WhatsApp. Biaya antar meja belum masuk total kalkulator. Rincian ketentuan meja ada di bagian Ketentuan Sewa di bawah kalkulator ini.',
-      ekor:'Lama sewa meja kami konfirmasi kepada Anda lewat WhatsApp.'},
-    aksesoris:{judul:'Ketentuan sewa Aksesoris',
-      note:'Total kalkulator belum termasuk uang muka (DP) sebesar 50% dari total harga pesanan. Biaya antar aksesoris Anda tanyakan lewat WhatsApp. Biaya antar aksesoris belum masuk total kalkulator. Rincian ketentuan aksesoris ada di bagian Ketentuan Sewa di bawah kalkulator ini.',
-      ekor:'Lama sewa aksesoris kami konfirmasi kepada Anda lewat WhatsApp.'}
+      ekor:'Lama pemakaian Digital Signage kami konfirmasi kepada Anda waktu chat.'}
   };
-  var katBaru={kursi:'Kursi',sofa:'Sofa',meja:'Meja',aksesoris:'Aksesoris'};
   var catatanAwal=catatanHasil?catatanHasil.textContent.replace(/Lama pemakaian barang kami konfirmasi kepada Anda waktu chat\.$/,''):'';
   function syncKetentuan(){
     var t=tabAktif?ketTeks[tabAktif]:null;
@@ -87,8 +74,7 @@
   function syncKota(items,adaBaru){
     var terpilih=[]; items.forEach(function(el){if(terpilih.indexOf(el.dataset.kat)<0)terpilih.push(el.dataset.kat);});
     var kats;
-    if(katAktif&&katBaru[katAktif]) kats=terpilih.length?terpilih:['led','proyektor','tv'];
-    else if(terpilih.length>=2) kats=terpilih;
+    if(terpilih.length>=2) kats=terpilih;
     else if(katAktif) kats=[katAktif];
     else if(terpilih.length) kats=terpilih;
     else kats=['led','proyektor','tv'];
@@ -136,12 +122,6 @@
         rincian.appendChild(baris(nama,'tanya lewat WhatsApp — belum masuk total kalkulator','gratis'));
         garis.push('- '+nama+': tanya lewat WhatsApp — belum masuk total kalkulator');
       }});
-    Object.keys(katBaru).forEach(function(kat){
-      if(!qtyItems.some(function(x){return x.el.dataset.kat===kat;}))return;
-      var namaAntar='Biaya antar '+katBaru[kat]+' ('+kota.value+')';
-      rincian.appendChild(baris(namaAntar,'tanya lewat WhatsApp — belum masuk total kalkulator','gratis'));
-      garis.push('- '+namaAntar+': tanya lewat WhatsApp — belum masuk total kalkulator');
-    });
     if(ledItems.length>0){
       var level=form.querySelector('input[name="level"]:checked');
       if(level&&level.value==='tinggi'){var bl=besar?2400000:1800000;total+=bl;

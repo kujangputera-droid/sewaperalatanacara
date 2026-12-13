@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Ganti placeholder domain di baris Sitemap ini bersamaan dengan sitemap.xml sesudah domain final ada.
-Sitemap: https://DOMAIN-FINAL-BELUM-DIPUTUSKAN.example/sitemap.xml
+Sitemap: https://sewaperalatanacara.my.id/sitemap.xml
