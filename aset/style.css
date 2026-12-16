@@ -325,3 +325,12 @@ table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:13px 16p
 }
 
 .photo-credit{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(20,32,46,.78);color:#fff;font-size:.68rem;font-weight:600;line-height:1.35;padding:5px 9px;border-radius:999px}
+
+/* Pilihan admin WhatsApp */
+.wa-pilih-lapis{position:fixed;inset:0;z-index:90;background:rgba(20,32,46,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.wa-pilih-lapis[hidden]{display:none}
+.wa-pilih{position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 24px 24px;width:min(360px,100%);text-align:center}
+.wa-pilih-tutup{position:absolute;top:8px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--muted);cursor:pointer;min-width:44px;min-height:44px}
+.wa-pilih-judul{margin:0 0 4px;font-weight:800;font-size:1.1rem;color:var(--navy)}
+.wa-pilih-sub{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+.wa-pilih-btn{display:flex;width:100%;margin-top:10px}

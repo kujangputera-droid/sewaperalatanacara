@@ -186,3 +186,36 @@
   form.addEventListener('submit',function(e){e.preventDefault();});
   update();
 })();
+// Pilihan admin WhatsApp (Masdan 16 Des 2026): tombol Chat WhatsApp tetap
+// satu, klik membuka pilihan Admin 1 atau Admin 2, lalu chat terbuka ke
+// nomor pilihan dengan teks awal yang sama. Nomor tidak tampil sebagai tulisan.
+(function(){
+  var admin=[{label:'Admin 1',nomor:'6285695934949'},{label:'Admin 2',nomor:'6282260605301'}];
+  var ikon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+  var lapis=document.createElement('div');
+  lapis.className='wa-pilih-lapis'; lapis.hidden=true;
+  lapis.innerHTML='<div class="wa-pilih" role="dialog" aria-modal="true" aria-label="Pilih admin WhatsApp">'
+    +'<button type="button" class="wa-pilih-tutup" aria-label="Tutup">&times;</button>'
+    +'<p class="wa-pilih-judul">Chat dengan admin kami</p>'
+    +'<p class="wa-pilih-sub">Pilih admin yang mau Anda hubungi.</p>'
+    +admin.map(function(a){return '<a class="btn btn-wa wa-pilih-btn" data-nomor="'+a.nomor+'" target="_blank" rel="noopener">'+ikon+'Chat '+a.label+'</a>';}).join('')
+    +'</div>';
+  document.body.appendChild(lapis);
+  var terakhir=null;
+  function tutup(){lapis.hidden=true; if(terakhir) terakhir.focus();}
+  lapis.querySelector('.wa-pilih-tutup').addEventListener('click',tutup);
+  lapis.addEventListener('click',function(e){if(e.target===lapis) tutup();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lapis.hidden) tutup();});
+  lapis.querySelectorAll('.wa-pilih-btn').forEach(function(b){b.addEventListener('click',function(){lapis.hidden=true;});});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="wa.me/"]');
+    if(!a||a.classList.contains('wa-pilih-btn')||a.classList.contains('disabled')) return;
+    e.preventDefault(); terakhir=a;
+    var teks=''; try{teks=new URL(a.href).search;}catch(err){}
+    lapis.querySelectorAll('.wa-pilih-btn').forEach(function(b){
+      b.href='https://wa.me/'+b.dataset.nomor+teks;
+    });
+    lapis.hidden=false;
+    lapis.querySelector('.wa-pilih-btn').focus();
+  });
+})();
