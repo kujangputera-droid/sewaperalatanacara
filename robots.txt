@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sewaperalatanacara.my.id/sitemap.xml
+Sitemap: https://sewaperalatanacara.my.id/sitemap.txt
