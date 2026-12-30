@@ -26,11 +26,11 @@
   // kategori terpilih, kategori yang kotanya tidak ada di tabelnya tampil
   // tanya WhatsApp untuk kategori itu saja.
   var transport={
-    led:{label:'LED',biaya:{'Jakarta':0,'Bekasi':360000,'Depok':360000,'Bintaro':360000,'Tangerang':360000,'Bogor':360000,'Serang':480000,'Karawang':480000}},
+    led:{label:'LED',biaya:{'Jakarta':0,'Jakarta Pusat':0,'Jakarta Selatan':0,'Jakarta Barat':0,'Jakarta Timur':0,'Jakarta Utara':0,'Bekasi':360000,'Depok':360000,'Bintaro':360000,'Tangerang':360000,'Bogor':360000,'Serang':480000,'Karawang':480000}},
     proyektor:{label:'Proyektor',biaya:{'Jakarta':0,'Bintaro':130000,'Tangerang':130000,'BSD':130000,'Bekasi':130000,'Bogor':260000,'Sentul':260000,'Karawang':260000}},
     tv:{label:'TV',biaya:{'Jakarta':260000,'Bekasi':390000,'Tangerang':390000,'Bintaro':390000,'Cikarang':390000,'Depok':390000,'Bogor':520000,'Sentul':520000,'Serang':520000}}
   };
-  var urutanKota=['Jakarta','Bekasi','Depok','Bintaro','Tangerang','Bogor','Sentul','Serang','Karawang','Cikarang','BSD'];
+  var urutanKota=['Jakarta','Jakarta Pusat','Jakarta Selatan','Jakarta Barat','Jakarta Timur','Jakarta Utara','Bekasi','Depok','Bintaro','Tangerang','Bogor','Sentul','Serang','Karawang','Cikarang','BSD'];
   var katAktif=null, tabAktif=null;
   // Ketentuan mengikuti tab aktif (Masdan 10 Des 2026 14:16 WIB): tab
   // Digital Signage tidak menampilkan ketentuan proyektor, dan seterusnya.
