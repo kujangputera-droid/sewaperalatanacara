@@ -50,6 +50,16 @@
   2. `harga/index.html` + `aset/app.js`: Tombol "Salin Rincian RAB" ditambahkan di sebelah tombol WhatsApp kalkulator. Menyalin item, qty, kota, transport, total perkiraan tarif satuan ke clipboard via `navigator.clipboard.writeText` (fallback textarea), teks tombol berubah "Rincian RAB Tersalin ✓" 2,5 detik. Fungsi WhatsApp tetap 100%.
   3. QA: `node --check aset/app.js` lulus, HTML tag seimbang, canonical https, 0 `http://`. Commit & push.
 
+- [x] **TUGAS 10 (GELOMBANG 1 ARTIKEL EDUKASI SEO):** SELESAI 2 Jan 2027.
+  3 artikel baru diterbitkan di `artikel/` dengan template konsisten (Article + BreadcrumbList JSON-LD, canonical https, CTA WhatsApp/kalkulator, internal link pilar + silo DKI + /harga/ + /cara-pesan/):
+  1. https://sewaperalatanacara.my.id/artikel/ukuran-layar-proyektor-untuk-nobar/
+  2. https://sewaperalatanacara.my.id/artikel/kebutuhan-listrik-led-videotron/
+  3. https://sewaperalatanacara.my.id/artikel/ukuran-layar-untuk-proyektor/
+  Indeks `artikel/index.html` ditambah 3 kartu artikel (total 24 panduan), beranda `index.html` blok "Panduan yang paling dicari" ditambah 3 link baru, `sitemap.xml` ditambah 3 URL dengan lastmod 2027-01-02. QA HTML: tag seimbang, canonical https, 0 `http://`, semua gambar WebP ada di disk, 0 link lokal mati, semua JSON-LD valid.
+
+## Log Sesi Terakhir
+- **2 Jan 2027:** Tugas 10 selesai — 3 artikel edukasi SEO gelombang 1 diterbitkan (ukuran-layar-proyektor-untuk-nobar, kebutuhan-listrik-led-videotron, ukuran-layar-untuk-proyektor), indeks artikel, beranda, dan sitemap diperbarui. QA HTML lulus. Commit dan push ke `origin main`.
+
 ## Log Sesi Terakhir
 - **2 Jan 2027:** Tugas 8 selesai — beranda `index.html` dirombak ke positioning Partner Teknis & Produksi Acara Satu Pintu: hero (H1, lead, 4 checklist) diperbarui, section nilai tambah 3 kartu ditambahkan antara keunggulan utama dan Kategori Sewa, section 4 langkah cara pesan diperbarui. QA HTML: tag berimbang, canonical `https://sewaperalatanacara.my.id/`, 0 `http://`, script kalkulator (`aset/app.js`) tetap utuh. Commit dan push ke `origin main`.
 - **30 Des 2026:** Tugas 1 selesai — `sitemap2.xml` dan `sitemap.txt` dihapus, `robots.txt` dirapikan ke satu sitemap, `.gitignore` ditambahkan untuk `AGENTS.md` dan `STATUS_PROYEK.md`, semua telah di-commit dan di-push ke origin main.
@@ -58,3 +68,6 @@
 - **31 Des 2026:** Tugas 4 selesai — pilar TV/Digital Signage dan 10 silo Jakarta diperbaiki; kalkulator TV/signage menambahkan 5 wilayah Rp260.000; artikel ditaut balik; sitemap diperbarui. QA statis, audit link/schema, dan 12 skenario runtime kalkulator lulus.
 - **31 Des 2026:** Tugas 6 selesai — GSC auth (InstalledAppFlow webmasters.readonly) token disimpan ke ~/.hermes/gsc-token.json & di-chmod 600, list site & laporan performa 28 hari diambil (klik=3, tayangan=43, CTR=6.98%, posisi=48.91), skrip disimpan ke skill sewaperalatanacara-gsc, STATUS diperbarui.
 - **31 Des 2026:** Caption foto ilustrasi dihapus dari 85 elemen di 58 halaman HTML (atribut `alt` pada tag `<img>` dipertahankan penuh). QA: `git diff --check` bersih, node/xmllint lulus, 199 tag img alt+dimensi, 83 blok JSON-LD valid, tanpa frasa "Foto ilustrasi" di luar tag `img`, link lokal & `http://` bersih (kecuali pre-existing di 404.html). Commit dan push selesai.
+
+## Log Sesi Terakhir
+- **2 Jan 2027:** Tugas 10B selesai — internal link diperkuat (pilar kategori + panduan teknis lapangan, 24 artikel tercantum di artikel/index, 5 wilayah Jakarta LED/TV/digital signage), konten pilar diperkaya, sitemap.xml disubmit ulang ke GSC (lastSubmitted 2027-01-02, pending, 0 error). QA HTML/tag seimbang, canonical https, 0 http://, 0 broken link lulus.
