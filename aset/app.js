@@ -19,7 +19,9 @@
   var form=document.getElementById('calc-form'); if(!form) return;
   var kota=document.getElementById('calc-kota'), rincian=document.getElementById('rincian'),
       totalEl=document.getElementById('total-akhir'), gensetHarga=document.getElementById('genset-harga'),
-      waBtn=document.getElementById('wa-calc'), waTeks=document.getElementById('wa-calc-teks');
+      waBtn=document.getElementById('wa-calc'), waTeks=document.getElementById('wa-calc-teks'),
+      copyBtn=document.getElementById('copy-rab');
+  var rabText='';
   // Transport mengikuti tabel Global persis per kategori (Masdan 10 Des 2026
   // 14:07 WIB: "ikuti saja global", pemetaan kota terdekat dibatalkan).
   // Pilihan kota mengikuti kategori aktif; lintas kategori = gabungan kota
@@ -135,6 +137,9 @@
       rincian.appendChild(baris(el.dataset.nama,h===0?'Gratis':rupiah(h),h===0?'gratis':''));
       garis.push('- '+el.dataset.nama+': '+(h===0?'Gratis':rupiah(h)));});
     totalEl.textContent=rupiah(total);
+    rabText = (items.length===0&&qtyItems.length===0) ? '' :
+      'RINCIAN RAB — Lima Kata Production\\nKota acara: '+kota.value+'\\n\\n'+garis.join('\\n')+'\\n\\nTotal perkiraan tarif satuan: '+rupiah(total)+'\\nCatatan: perkiraan tarif standar 1 unit/1 hari. Paket multi-hari/banyak unit ditanyakan via WhatsApp.';
+    if(copyBtn){copyBtn.disabled = items.length===0&&qtyItems.length===0; copyBtn.classList.toggle('disabled', copyBtn.disabled);}
     if(typeof updateBadge==='function')updateBadge();
     if(items.length===0&&qtyItems.length===0){
       waBtn.removeAttribute('href');waBtn.classList.add('disabled');waBtn.setAttribute('aria-disabled','true');
@@ -184,6 +189,20 @@
       btnParam.click();}}
   form.addEventListener('input',update);form.addEventListener('change',update);
   form.addEventListener('submit',function(e){e.preventDefault();});
+  if(copyBtn){copyBtn.addEventListener('click',function(){
+    if(!rabText){return;}
+    var btn=this; var orig='Salin Rincian RAB';
+    function selesai(){btn.textContent='Rincian RAB Tersalin ✓';setTimeout(function(){btn.textContent=orig;},2500);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(rabText).then(selesai).catch(function(){
+        var ta=document.createElement('textarea');ta.value=rabText;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);selesai();
+      });
+    }else{
+      var ta=document.createElement('textarea');ta.value=rabText;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);selesai();
+    }
+  });}
   update();
 })();
 // Pilihan admin WhatsApp (Masdan 16 Des 2026): tombol Chat WhatsApp tetap
