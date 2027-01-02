@@ -65,6 +65,8 @@
   URL: https://sewaperalatanacara.my.id/artikel/cara-membaca-technical-riders-pengisi-acara/
   QA: tag HTML seimbang, canonical https, 0 `http://`, 0 link lokal mati, gambar ada di disk, 2 JSON-LD (Article + BreadcrumbList) valid, title 57 karakter / meta description 154 karakter, `sitemap.xml` 65 URL unik tanpa duplikat.
   Kartu artikel tampil di `artikel/index.html` (26 panduan) dan beranda `index.html` blok "Panduan yang paling dicari"; `sitemap.xml` + entri baru dan lastmod `/artikel/` ke 2027-01-02. `aset/pratinjau-kursi*` dan `.DS_Store` tidak ikut di-commit.
+  Deploy: commit `9c4ed6c` di-push ke `origin main` (2 Jan 2027). Live dicek: artikel HTTP 200, sitemap HTTP 200.
+  GSC: token write `webmasters` dibuat ulang via `gsc_auth_full.py`; `sitemaps.submit` sukses — `lastSubmitted 2027-01-02T12:25:38Z`, `isPending true`, `errors 0`, `warnings 0`, 65 URL.
 
 ## Log Sesi Terakhir
 - **2 Jan 2027:** Tugas 10 selesai — 3 artikel edukasi SEO gelombang 1 diterbitkan (ukuran-layar-proyektor-untuk-nobar, kebutuhan-listrik-led-videotron, ukuran-layar-untuk-proyektor), indeks artikel, beranda, dan sitemap diperbarui. QA HTML lulus. Commit dan push ke `origin main`.
