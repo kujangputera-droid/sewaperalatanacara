@@ -138,7 +138,7 @@
     if(typeof updateBadge==='function')updateBadge();
     if(items.length===0&&qtyItems.length===0){
       waBtn.removeAttribute('href');waBtn.classList.add('disabled');waBtn.setAttribute('aria-disabled','true');
-      waTeks.textContent='Pilih barang dulu';
+      waTeks.textContent='Minta Harga Lebih Hemat & Cek Jadwal (WA)';
     }else{
       var teks='Halo Lima Kata Production, saya mau tanya sewa untuk acara saya.\n'
         +'Kota acara: '+kota.value+'\n'
@@ -147,7 +147,7 @@
         +'Tolong beri info barangnya tersedia atau tidak. Tolong kirim juga penawaran harga rincinya. Terima kasih.';
       waBtn.href='https://wa.me/6282260605301?text='+encodeURIComponent(teks);
       waBtn.classList.remove('disabled');waBtn.removeAttribute('aria-disabled');
-      waTeks.textContent='Kirim Hasil ke WhatsApp';
+      waTeks.textContent='Minta Harga Lebih Hemat & Cek Jadwal (WA)';
     }
   }
   // Tombol kategori: klik membuka panel kategori itu saja di bawah tombol,
