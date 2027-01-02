@@ -57,6 +57,15 @@
   3. https://sewaperalatanacara.my.id/artikel/ukuran-layar-untuk-proyektor/
   Indeks `artikel/index.html` ditambah 3 kartu artikel (total 24 panduan), beranda `index.html` blok "Panduan yang paling dicari" ditambah 3 link baru, `sitemap.xml` ditambah 3 URL dengan lastmod 2027-01-02. QA HTML: tag seimbang, canonical https, 0 `http://`, semua gambar WebP ada di disk, 0 link lokal mati, semua JSON-LD valid.
 
+- [x] **TUGAS 11A (ARTIKEL PERSIAPAN TEKNIS ACARA BALLROOM HOTEL):** SELESAI & LIVE 2 Jan 2027.
+  URL: https://sewaperalatanacara.my.id/artikel/persiapan-teknis-acara-ballroom-hotel/
+  QA: gaya bahasa "tim teknis kami" + "koordinasi satu pintu" terpasang, tanpa kesan makelar/vendor; link layanan (/sewa-led-videotron/, /sewa-proyektor/, /sewa-tv/, /harga/, /cara-pesan/) valid; tag HTML seimbang; canonical https; 0 `http://`; 2 JSON-LD (Article + BreadcrumbList) valid; 0 link lokal mati; gambar WebP ber-alt.
+  Kartu artikel tampil di `artikel/index.html` (25 panduan) dan beranda `index.html`; `sitemap.xml` total 64 URL unik (lastmod artikel 2027-01-02). `aset/pratinjau-kursi*` dan `.DS_Store` tidak ikut di-commit.
+- [x] **TUGAS 11B (ARTIKEL CARA MEMBACA TECHNICAL RIDER PENGISI ACARA):** SELESAI & LIVE 2 Jan 2027.
+  URL: https://sewaperalatanacara.my.id/artikel/cara-membaca-technical-riders-pengisi-acara/
+  QA: tag HTML seimbang, canonical https, 0 `http://`, 0 link lokal mati, gambar ada di disk, 2 JSON-LD (Article + BreadcrumbList) valid, title 57 karakter / meta description 154 karakter, `sitemap.xml` 65 URL unik tanpa duplikat.
+  Kartu artikel tampil di `artikel/index.html` (26 panduan) dan beranda `index.html` blok "Panduan yang paling dicari"; `sitemap.xml` + entri baru dan lastmod `/artikel/` ke 2027-01-02. `aset/pratinjau-kursi*` dan `.DS_Store` tidak ikut di-commit.
+
 ## Log Sesi Terakhir
 - **2 Jan 2027:** Tugas 10 selesai — 3 artikel edukasi SEO gelombang 1 diterbitkan (ukuran-layar-proyektor-untuk-nobar, kebutuhan-listrik-led-videotron, ukuran-layar-untuk-proyektor), indeks artikel, beranda, dan sitemap diperbarui. QA HTML lulus. Commit dan push ke `origin main`.
 
